@@ -1,0 +1,361 @@
+{
+  "name": "Student_data_from_Google_Drive",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8f2cdeca-84d8-431b-9c83-75875bc66a20",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "student_enrollment_raw.csv",
+        "returnAll": true,
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4b05ce10-54e9-45a1-bc27-7d955a2c159f",
+      "name": "Search files and folders",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "9HR3gFecxoUiQz0o",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1MVu8tRPP96rRJqouzlGw8VLblpiffYaa",
+          "mode": "list",
+          "cachedResultName": "student_enrollment_raw.csv",
+          "cachedResultUrl": "https://drive.google.com/file/d/1MVu8tRPP96rRJqouzlGw8VLblpiffYaa/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "8a027962-b0f1-4435-a044-67e95d3334d1",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "9HR3gFecxoUiQz0o",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "c2da5090-694d-44f9-ae85-534a269a4bcf",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "jsCode": "const clean = v => (v ?? '').toString().replace(/\\s+/g, ' ').trim();\nconst title = v => clean(v).toLowerCase().replace(/(^|[\\s\\-'])([a-z])/g, (m, p, c) => p + c.toUpperCase());\n\nconst seen = new Set();\nconst out = [];\n\nfor (const item of $input.all()) {\n  const r = item.json;\n\n  const row = {\n    Student_ID: clean(r.Student_ID).toUpperCase(),\n    Name: title(r.Name),\n    Email: clean(r.Email).toLowerCase(),\n    Phone: clean(r.Phone).replace(/\\D/g, ''),\n    Course: title(r.Course),\n    Fee_Paid: title(r.Fee_Paid),\n    City: title(r.City),\n    Enrolled_Date: clean(r.Enrolled_Date),\n  };\n\n  // Drop duplicates: same Student_ID, or the same name + email if the ID is missing\n  const key = row.Student_ID || `${row.Name}|${row.Email}`;\n  if (seen.has(key)) continue;\n  seen.add(key);\n\n  // FILTER RULE: keep only rows with a valid email address\n  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(row.Email);\n  if (!validEmail) continue;\n\n  out.push({ json: row });\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        16
+      ],
+      "id": "f16ddb39-e7ba-48d4-a468-ed77ce025895",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        896,
+        0
+      ],
+      "id": "6c8fe3d3-315f-415b-a8ec-db77d779fef1",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "eec35c19-ae95-47fa-9603-1fe3b18a2998",
+              "leftValue": "={{ $json.Fee_Paid }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1360,
+        16
+      ],
+      "id": "1cd537dd-ff23-421c-a190-8b5ffae61086",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "students-fees-paid",
+        "name": "students-fees-paid",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1808,
+        -80
+      ],
+      "id": "8194c66c-1789-462b-883e-c06ec3bb7a8b",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "9HR3gFecxoUiQz0o",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "binaryPropertyName": "students-fees-paid",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1584,
+        -80
+      ],
+      "id": "c84fe1be-bbab-496c-8770-47846efa855d",
+      "name": "Students_fees_paid"
+    },
+    {
+      "parameters": {
+        "binaryPropertyName": "student-not-fees-paid",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1584,
+        112
+      ],
+      "id": "6e9c20b7-7eee-457f-a1e6-a8b874f836bb",
+      "name": "Students_not_fees_paid"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "student-not-fees-paid",
+        "name": "Students_not_fees_paid",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1808,
+        112
+      ],
+      "id": "bee95787-6062-4768-9876-c8fb3d59c307",
+      "name": "Upload file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "9HR3gFecxoUiQz0o",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Students_fees_paid",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Students_not_fees_paid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Students_fees_paid": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Students_not_fees_paid": {
+      "main": [
+        [
+          {
+            "node": "Upload file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "71a1c247-5688-4c17-8fdf-bfe8ef6962e6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "819ca2e026fc25bc2777cd7e6d891d2340243daf2bd492f95122feba01236954"
+  },
+  "nodeGroups": [],
+  "id": "wUF82MRFE2UdqYRb",
+  "tags": []
+}

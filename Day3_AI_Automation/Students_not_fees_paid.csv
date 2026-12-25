@@ -1,0 +1,11 @@
+﻿Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date
+STU1002,Priya S,priya.s@yahoo.com,98765,Machine Learning,No,Coimbatore,06-05-2025
+STU1004,Anitha R,anitha@gmail.com,9000011111,Ml,No,Chennai,05-04-2025
+STU1010,Nithya R,nithyar@yahoo.com,9765432109,Data Science,No,Madurai,25-04-2025
+STU1013,Santhosh V,santhoshv@gmail.com,9900112233,Python,No,Trichy,26-01-2025
+STU1016,Pooja N,poojan@gmail.com,9090909090,Python,No,,16-02-2025
+STU1028,Usha D,ushad@gmail.com,8989898989,Ml,No,Madurai,21-04-2025
+STU1031,Arjun C,arjunc@gmail.com,7232323232,Python,No,Trichy,15-01-2025
+STU1034,Mala S,malas@yahoo.com,8454545454,Machine Learning,No,Chennai,21-03-2025
+STU1043,Balaji T,balajit@gmail.com,7232323232,Data Science,No,Madurai,17-03-2025
+STU1046,Chitra R,chitrar@gmail.com,9454545454,Ml,No,Trichy,15-03-2025

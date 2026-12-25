@@ -1,0 +1,20 @@
+﻿Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date
+STU1006,Deepa M,deepam@gmail.com,8123456789,Data Science,Yes,Salem,09-03-2025
+STU1008,Kavitha,kavitha99@gmail.com,9988776655,Machine Learning,Yes,Chennai,15-01-2025
+STU1011,Arun P,arunp@gmail.com,7788990011,Python,Yes,Chennai,17-06-2025
+STU1015,Vijay S,vijays@yahoo.com,9922334455,Machine Learning,Yes,Coimbatore,24-04-2025
+STU1018,Saranya,saranya22@gmail.com,,Python,Yes,Chennai,11-02-2025
+STU1020,Revathi M,revathim@yahoo.com,9191919191,Ml,Yes,Trichy,12-06-2025
+STU1021,Muthu S,muthus@gmail.com,8282828282,Python,Yes,Chennai,24-02-2025
+STU1023,Prasanth J,prasanthj@gmail.com,7474747474,Python,Yes,Madurai,05-03-2025
+STU1024,Divya P,divyap@yahoo.com,8585858585,Machine Learning,Yes,Chennai,10-06-2025
+STU1026,Janaki R,janakir@gmail.com,9696969696,Data Science,Yes,Salem,02-05-2025
+STU1030,Thenmozhi,thenmozhi@gmail.com,8121212121,Machine Learning,Yes,,13-04-2025
+STU1033,Naveen B,naveenb@gmail.com,9343434343,Python,Yes,Salem,23-06-2025
+STU1036,Suganya T,suganyt@gmail.com,9676767676,Data Science,Yes,Madurai,10-04-2025
+STU1038,Indira K,indirak@gmail.com,,Ml,Yes,Chennai,01-06-2025
+STU1039,Mohan J,mohanj@yahoo.com,9898989898,Python,Yes,Salem,23-01-2025
+STU1041,Kishore M,kishorem@gmail.com,8010101010,Machine Learning,Yes,Chennai,21-02-2025
+STU1044,Rekha N,rekhan@yahoo.com,,Python,Yes,Chennai,05-02-2025
+STU1048,Latha S,lathas@gmail.com,8676767676,Data Science,Yes,Coimbatore,04-04-2025
+STU1050,Ammu K,ammuk@gmail.com,9787878787,Machine Learning,Yes,Chennai,13-02-2025
